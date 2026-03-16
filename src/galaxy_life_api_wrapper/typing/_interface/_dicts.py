@@ -1,12 +1,8 @@
-import aiohttp
-import json
-from abc import ABC
-from typing import (
-    TypedDict,
-    Literal,
+from typing import TypedDict
+from .._base import (
+    _AllianceRole,
+    _HQLevel,
 )
-
-_AllianceRole = Literal[0, 1, 2]
 
 class AlliancePlayer(TypedDict):
     Name: str
@@ -33,11 +29,9 @@ class AllianceAttributes(TypedDict):
     OpponentAllianceId: str
     Members: list[AlliancePlayer]
 
-HQLevel = Literal[1, 2, 3, 4, 5, 6, 7, 8, 9]
-
 class Planet(TypedDict):
     OwnerId: str
-    HQLevel: HQLevel
+    HQLevel: _HQLevel
 
 class User(TypedDict):
     Id: str

@@ -1,0 +1,4 @@
+class ALLIANCE_ROLE:
+    GENERAL = 0
+    CAPTAIN = 1
+    PRIVATE = 2

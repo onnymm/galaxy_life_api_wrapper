@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "galaxy_life_api_wrapper"
+version = "0.1.0"
+authors = [
+    {name = "Pável Hernández Reza", email = "phr2807@gmail.com" }]
+description = "Wrapper for the Galaxy Life API."
+readme = "README.md"
+license = "MIT"
+dependencies = [
+    "aiohttp==3.12.15",
+]
+
+[tool.setuptools]
+package-dir = { "" = "src" }
