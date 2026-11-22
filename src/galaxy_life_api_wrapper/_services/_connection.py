@@ -1,5 +1,6 @@
 import aiohttp
 import json
+from json import JSONDecodeError
 from typing import Any
 from .._constants import API_URL
 from .._contracts import (
@@ -27,9 +28,14 @@ class Connection(_Contract_Connection):
         async with aiohttp.ClientSession() as session:
             # Get response from API
             async with session.get(url, params=params) as response:
-                # Await response body
+                response.raise_for_status()
                 response_body = await response.text()
-                # Decode response body
-                data = json.loads(response_body)
-
-                return data
+                try:
+                    return json.loads(response_body)
+                except JSONDecodeError as error:
+                    raise JSONDecodeError(
+                        f'Expected JSON from {route_name}/{action} '
+                        f'(HTTP {response.status}): {error.msg}',
+                        error.doc,
+                        error.pos,
+                    ) from error
