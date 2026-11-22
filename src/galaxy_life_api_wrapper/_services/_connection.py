@@ -16,7 +16,7 @@ class Connection(_Contract_Connection):
         cls,
         route: Route,
         action: str,
-        params: dict,
+        params: dict | None,
     ) -> Any:
 
         # Get route name
