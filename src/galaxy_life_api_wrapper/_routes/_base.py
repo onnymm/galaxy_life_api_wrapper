@@ -6,7 +6,7 @@ class Route(ABC):
 
     def __init__(
         self,
+        connection: Connection,
     ) -> None:
 
-        # Assign connection service
-        self._connection = Connection
+        self._connection = connection
